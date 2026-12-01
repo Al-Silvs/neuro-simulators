@@ -339,8 +339,7 @@ dialog#repdlg::backdrop{background:rgba(10,14,20,.45)}
       <section class="panel" aria-labelledby="h-ref">
         <h2 id="h-ref">Referral</h2>
         <div id="referral"></div>
-        <div class="sidepick row hidden" id="bodylimb"><span class="lbl">Studying</span><div class="seg" role="group" aria-label="Limb being studied"><button class="btn sm" type="button" id="bl-arm" aria-pressed="true">Arms</button><button class="btn sm" type="button" id="bl-leg" aria-pressed="false">Legs</button></div></div>
-        <div class="sidepick row"><span class="lbl">Testing</span><div class="seg" role="group" aria-label="Side being tested"><button class="btn sm" type="button" id="side-R" aria-pressed="true">Right arm</button><button class="btn sm" type="button" id="side-L" aria-pressed="false">Left arm</button></div></div>
+        <div class="sidepick row"><span class="lbl">Tests</span><div class="seg" role="group" aria-label="How tests run" title="Manual: stimulate each site and move the needle yourself. Auto: choosing a study or a muscle shows its full result at once."><button class="btn sm" type="button" id="run-manual" aria-pressed="true">Manual</button><button class="btn sm" type="button" id="run-auto" aria-pressed="false">Auto</button></div></div>
         <p class="note" id="tally"></p>
       </section>
       <section class="panel imp" aria-labelledby="h-imp">
@@ -360,11 +359,11 @@ dialog#repdlg::backdrop{background:rgba(10,14,20,.45)}
     <section class="panel" aria-labelledby="h-pt">
       <div class="row between" style="margin-bottom:8px"><h2 id="h-pt" style="margin:0">Patient</h2>
         <div class="row" style="gap:8px">
-          <div class="seg" role="group" aria-label="How tests run" title="Manual: stimulate each site and move the needle yourself. Auto: choosing a study or a muscle shows its full result at once."><button class="btn sm" type="button" id="run-manual" aria-pressed="true">Manual</button><button class="btn sm" type="button" id="run-auto" aria-pressed="false">Auto</button></div>
+          <div class="seg hidden" role="group" aria-label="Limb being studied" id="bodylimb"><button class="btn sm" type="button" id="bl-arm" aria-pressed="true">Arms</button><button class="btn sm" type="button" id="bl-leg" aria-pressed="false">Legs</button></div>
+          <div class="seg" role="group" aria-label="Side being tested"><button class="btn sm" type="button" id="side-R" aria-pressed="true">Right</button><button class="btn sm" type="button" id="side-L" aria-pressed="false">Left</button></div>
           <div class="seg" role="tablist" aria-label="Test"><button class="btn sm" type="button" role="tab" id="mode-ncs" aria-selected="true">Nerve conduction</button><button class="btn sm" type="button" role="tab" id="mode-emg" aria-selected="false">Needle EMG</button></div>
         </div>
       </div>
-      <p class="note hidden" id="auto-note" style="margin:-2px 0 8px">Auto: choosing a study stimulates every site; clicking a muscle records it at rest and with effort and shows the machine's readings.</p>
       <div id="ncs-pick" class="pick"></div>
       <div id="emg-pick" class="pick hidden">
         <p class="note" style="margin:0 0 6px" id="emg-hint">Click a muscle on the arm to insert the needle. Deep and axial muscles are listed below the figure.</p>
@@ -2231,6 +2230,7 @@ const MORE_CASES = [
     key: [['Motor and sensory studies', ['ncs:medM', 'ncs:ulnM', 'ncs:medS', 'ncs:ulnS', 'ncs:radS']], ['Axillary or musculocutaneous motor', ['ncs:axnM', 'ncs:mcnM']], ['Needle deltoid or biceps', ['emg:Deltoid', 'emg:Biceps']], ['Needle a hand muscle', ['emg:First dorsal interosseous', 'emg:APB']], ['Thoracic paraspinals', ['emg:Thoracic paraspinals']], ['Another region: tongue or leg', ['emg:Genioglossus (tongue)', 'emg:Tibialis anterior']], ['The left arm', ['side:L']]],
     pattern: 'Normal SNAPs, low proximal motor responses on both sides, and active plus chronic denervation with fasciculations in more than one region: motor neuron disease, flail arm presentation.',
     wrong: {
+      sbma: 'Kennedy disease (spinal and bulbar muscular atrophy) also loses sensory neurons, so the SNAPs are low in the arms and legs. Here the SNAPs are normal, and Kennedy disease causes no upper motor neuron signs.',
       c5: 'Radiculopathy causes pain and sensory symptoms and stays within one or two roots. Here both arms, the thoracic paraspinals and the leg are involved, painlessly and progressively.',
       c6: 'Radiculopathy causes pain and sensory symptoms and stays within one or two roots. Here both arms, the thoracic paraspinals and the leg are involved, painlessly and progressively.',
       mmn: 'Multifocal motor neuropathy gives motor conduction block and is usually distal and asymmetric. Here there is no block, the weakness is proximal and the knee reflexes are brisk.',
@@ -2413,6 +2413,7 @@ const MORE_CASES = [
     },
     pattern: 'Focal median slowing at the wrist, plus widespread active and chronic denervation with fasciculations and normal ulnar and radial SNAPs: carpal tunnel syndrome and motor neuron disease.',
     wrong: {
+      sbma: 'Kennedy disease (spinal and bulbar muscular atrophy) also loses sensory neurons, so the SNAPs are low in the arms and legs. Here the SNAPs are normal, and Kennedy disease causes no upper motor neuron signs.',
       pn: 'A polyneuropathy would lower the SNAPs. Here the ulnar and superficial radial SNAPs are normal.',
       mmn: 'Multifocal motor neuropathy gives conduction block outside entrapment sites. Here there is none, and the reflexes are brisk.',
       c8: 'A radiculopathy stays within one or two roots on one side. Here both arms, the thoracic paraspinals and other regions are involved.'
@@ -2642,7 +2643,8 @@ const CASE_EXTRA = {
       c8: 'A radiculopathy involves one or two roots in one region and usually causes sensory symptoms. Here denervation spans several cervical roots, the thoracic paraspinals, the tongue and the leg, on both sides, with no sensory loss.',
       mmn: 'Multifocal motor neuropathy shows conduction block on the motor studies and causes no upper motor neuron signs. Here there is no block, the reflexes are brisk with a Hoffmann sign, and the denervation reaches the thoracic paraspinals, tongue and leg.',
       pn: 'A polyneuropathy is usually sensory and length-dependent. Here the SNAPs and sensation are normal and the denervation is widespread in several regions.',
-      na: 'Neuralgic amyotrophy has a painful, abrupt onset and a monophasic course within one limb girdle. Here the course is slow and progressive, with fasciculations, brisk reflexes and spread to the other arm, chest and tongue.'
+      na: 'Neuralgic amyotrophy has a painful, abrupt onset and a monophasic course within one limb girdle. Here the course is slow and progressive, with fasciculations, brisk reflexes and spread to the other arm, chest and tongue.',
+      sbma: 'Kennedy disease (spinal and bulbar muscular atrophy) also loses sensory neurons, so the SNAPs are low in the arms and legs. Here the SNAPs are normal, and Kennedy disease causes no upper motor neuron signs such as the brisk reflexes and Hoffmann sign here.'
     }
   },
   guyon: {
@@ -2917,7 +2919,7 @@ const BODY_CASES = [
     exam: 'Mild wasting of the thighs. Strength (both sides): neck flexion 4, shoulder abduction 4−, elbow flexion 4, elbow extension 4+, finger abduction 5, hip flexion 3+, hip abduction 4, knee extension 4, ankle dorsiflexion 5, ankle plantar flexion 5. Reflexes normal. Sensation normal.',
     lesions: [], myo: { def: .03, w: PROX_W, irr: true },
     dx: 'Necrotising myopathy, as in statin-associated immune-mediated necrotising myopathy (anti-HMGCR): a proximal, irritable myopathy.',
-    answer: { loc: 'myo', side: 'both', dist: 'prox', spont: ['fib'] },
+    answer: { loc: 'myo', side: 'both', dx: 'imnm', spont: ['fib'] },
     teach: [
       'Motor and sensory conduction studies are normal. CMAPs are recorded from distal muscles, which a proximal myopathy spares.',
       'In proximal muscles (deltoid, iliopsoas, the vasti, the paraspinals) the motor units are short, small and polyphasic, and many fire at low effort (early recruitment), with a full interference pattern.',
@@ -3066,7 +3068,7 @@ const BODY_CASES = [
       crd: ['Thoracic paraspinals', 'Lumbar paraspinals, L5–S1', 'Iliopsoas']
     },
     dx: 'Late-onset Pompe disease (acid maltase deficiency, glycogen storage disease type II).',
-    answer: { loc: 'myo', side: 'both', dist: 'axial', spont: ['fib', 'myot', 'crd'] },
+    answer: { loc: 'myo', side: 'both', dx: 'pompe', spont: ['fib', 'myot', 'crd'] },
     teach: [
       'Conduction studies are normal.',
       'Myopathic units (short, small, early recruitment) in the hip girdle and, most of all, the paraspinals.',
@@ -3093,7 +3095,7 @@ const BODY_CASES = [
       myot: true
     },
     dx: 'Myotonic dystrophy type 1.',
-    answer: { loc: 'myo', side: 'both', dist: 'distal', spont: ['myot'] },
+    answer: { loc: 'myo', side: 'both', dx: 'dm1', spont: ['myot'] },
     teach: [
       'Myotonic discharges, waxing and waning in rate and amplitude, in nearly every muscle, most of all in the hand and leg muscles.',
       'Short, small, polyphasic units in distal muscles, with proximal muscles near normal: a distal myopathy.',
@@ -3117,7 +3119,7 @@ const BODY_CASES = [
     myo: { w: { 'Serratus anterior': .34, Rhomboids: .28, 'Pectoralis major, sternal': .34, 'Pectoralis major, clavicular': .22, Biceps: .32, Brachialis: .25, Triceps: .3, Infraspinatus: .15, 'Latissimus dorsi': .15, Brachioradialis: .12, Supraspinatus: .1, 'Thoracic paraspinals': .15, 'Tibialis anterior': .34, EHL: .22, 'Peroneus longus': .18, EDB: .1, 'Vastus lateralis': .05 } },
     myoL: { w: scaleW({ 'Serratus anterior': .34, Rhomboids: .28, 'Pectoralis major, sternal': .34, 'Pectoralis major, clavicular': .22, Biceps: .32, Brachialis: .25, Triceps: .3, Infraspinatus: .15, 'Latissimus dorsi': .15, Brachioradialis: .12, Supraspinatus: .1, 'Thoracic paraspinals': .15, 'Tibialis anterior': .34, EHL: .22, 'Peroneus longus': .18, EDB: .1, 'Vastus lateralis': .05 }, .55) },
     dx: 'Facioscapulohumeral muscular dystrophy (FSHD).',
-    answer: { loc: 'myo', side: 'both', dist: 'fsh', spont: [] },
+    answer: { loc: 'myo', side: 'both', dx: 'fshd', spont: [] },
     teach: [
       'Myopathic units in serratus anterior, the pectorals, biceps, triceps and tibialis anterior, with a normal deltoid; asymmetric, worse on the right.',
       'Conduction studies are normal. Fibrillations are uncommon in FSHD.',
@@ -3141,7 +3143,7 @@ const BODY_CASES = [
     myo: { w: { 'Medial gastrocnemius': .38, FDL: .25, 'Tibialis posterior': .22, 'Abductor hallucis': .12, 'Biceps femoris, long head': .18, Semitendinosus: .18, 'Gluteus maximus': .12, 'Biceps femoris, short head': .12, 'Adductor longus': .12, Biceps: .08, Deltoid: .05 }, irr: true },
     myoL: { w: scaleW({ 'Medial gastrocnemius': .38, FDL: .25, 'Tibialis posterior': .22, 'Abductor hallucis': .12, 'Biceps femoris, long head': .18, Semitendinosus: .18, 'Gluteus maximus': .12, 'Biceps femoris, short head': .12, 'Adductor longus': .12, Biceps: .08, Deltoid: .05 }, .8), irr: true },
     dx: 'Dysferlinopathy, Miyoshi (distal posterior) phenotype.',
-    answer: { loc: 'myo', side: 'both', dist: 'distal', spont: ['fib'] },
+    answer: { loc: 'myo', side: 'both', dx: 'dysf', spont: ['fib'] },
     teach: [
       'Myopathic units with fibrillations in medial gastrocnemius and the deep calf muscles, with a normal tibialis anterior: a distal myopathy of the posterior calf.',
       'Normal sural and tibial studies and normal paraspinals argue against S1 radiculopathy and tibial neuropathy.',
@@ -3160,14 +3162,13 @@ const BODY_CASES = [
   },
   // ---------------- advanced ----------------
   {
-    id: 'kennedy', limb: 'body', set: 'double', title: 'Weak for years, with a twitching chin', who: '54-year-old man', weeks: 520, ongoing: true, span: 520,
+    id: 'kennedy', limb: 'body', set: 'messy', title: 'Weak for years, with a twitching chin', who: '54-year-old man', weeks: 520, ongoing: true, span: 520,
     hx: 'Ten years of slowly progressive weakness, first in the legs, then the arms, with muscle cramps. Recently his speech has become nasal and he chokes on thin liquids. His hands shake when he holds a cup. Years ago he was told his testosterone was low, and his breasts have been enlarged since his forties. His mother\'s brother walked with sticks.',
     exam: 'Gynaecomastia. Wasting and fasciculations of the tongue; fasciculations around the chin when he purses his lips. Proximal limb wasting. Strength (both sides): neck flexion 4, shoulder abduction 4−, elbow flexion 4, finger abduction 4+, hip flexion 3+, knee extension 4, ankle dorsiflexion 4+. All reflexes reduced or absent; plantar responses flexor. Vibration mildly reduced at the toes. Postural tremor of both hands.',
     lesions: [{ at: 'R_C5', axon: .55 }, { at: 'R_C6', axon: .55 }, { at: 'R_C7', axon: .45 }, { at: 'R_C8', axon: .4 }, { at: 'R_T1', axon: .4 }, { at: 'THOR', axon: .3 }, { at: 'BULB', axon: .6 }, { at: 'LUMB', axon: .55 }, { at: 'DRG', sens: .65 }],
     left: [{ at: 'R_C5', axon: .55 }, { at: 'R_C6', axon: .55 }, { at: 'R_C7', axon: .45 }, { at: 'R_C8', axon: .4 }, { at: 'R_T1', axon: .4 }, { at: 'THOR', axon: .3 }, { at: 'BULB', axon: .6 }, { at: 'LUMB', axon: .55 }, { at: 'DRG', sens: .65 }],
     dx: 'Spinal and bulbar muscular atrophy (Kennedy disease): lower motor neuron loss with a sensory neuronopathy. X-linked, from a CAG repeat expansion in the androgen receptor gene.',
-    answer: { loc: 'mnd', path: ['axonal'], side: 'both' },
-    answer2: { loc: 'gangl' },
+    answer: { loc: 'sbma', path: ['axonal'], side: 'both' },
     teach: [
       'Low or absent SNAPs in the arms and legs, no worse in the feet than the hands: a sensory neuronopathy. ALS spares the SNAPs, so this is the clue to Kennedy disease.',
       'Chronic reinnervation (large, long units with reduced recruitment) with fasciculations and few fibrillations in bulbar, cervical, thoracic and lumbosacral muscles: very slow lower motor neuron loss.',
@@ -3175,12 +3176,10 @@ const BODY_CASES = [
       'It is one of the main ALS mimics. The course is decades, not years.'
     ],
     key: [['A sensory study in the arm', ['ncs:medS', 'ncs:ulnS', 'ncs:radS']], ['A sensory study in the leg', ['ncs:sur', 'ncs:spS']], ['Motor studies', ['ncs:medM', 'ncs:ulnM', 'ncs:perM', 'ncs:tibM']], ['Needle the tongue', ['emg:Genioglossus (tongue)']], ['Needle an arm muscle and a leg muscle', ['emg:Deltoid', 'emg:Biceps', 'emg:First dorsal interosseous', 'emg:Iliopsoas', 'emg:Vastus lateralis', 'emg:Tibialis anterior']], ['Thoracic paraspinals', ['emg:Thoracic paraspinals']]],
-    miss: {
-      mnd: 'Large, long, reinnervated units with reduced recruitment and fasciculations in the tongue, arms, thoracic paraspinals and legs: lower motor neuron loss in four regions.',
-      gangl: 'The SNAPs are low or absent in the arms as well as the legs, with no length gradient: the sensory neurons are lost too. That is not ALS.'
-    },
     pattern: 'Chronic lower motor neuron loss in bulbar, cervical, thoracic and lumbosacral muscles, plus low SNAPs everywhere, over many years, with gynaecomastia: Kennedy disease.',
     wrong: {
+      mnd: 'ALS spares the sensory neurons, so the SNAPs stay normal. Here they are low or absent in the arms as well as the legs, with no length gradient: a sensory neuronopathy as well as lower motor neuron loss. With no upper motor neuron signs, gynaecomastia, a ten-year course and an affected maternal uncle, this is Kennedy disease.',
+      gangl: 'There is a sensory neuronopathy (low SNAPs everywhere, no length gradient), but it does not explain the motor findings: large, long units with reduced recruitment and fasciculations in the tongue, arms, thoracic paraspinals and legs. Lower motor neuron loss plus a sensory neuronopathy is Kennedy disease.',
       pn: 'A length-dependent polyneuropathy leaves the arm SNAPs better than the sural and does not denervate the tongue and proximal muscles.',
       myo: 'A myopathy gives small units that recruit early and leaves the SNAPs normal. Here the units are large with reduced recruitment and the SNAPs are low.',
       cidp: 'CIDP slows conduction and blocks it. Here velocities and latencies are normal.',
@@ -3197,7 +3196,7 @@ const BODY_CASES = [
     myoL: { w: { 'FDP 2–3': .34, 'FDP 4–5': .34, FPL: .32, FDS: .26, FCU: .15, 'Vastus lateralis': .26, 'Vastus medialis': .28, Iliopsoas: .12, 'Adductor longus': .1, 'Tibialis anterior': .25, EHL: .15, Deltoid: .06, Biceps: .12 }, irr: true,
       neuro: { 'FDP 2–3': .35, 'FDP 4–5': .35, FPL: .3, 'Vastus lateralis': .2, 'Vastus medialis': .2, 'Tibialis anterior': .2 } },
     dx: 'Inclusion body myositis.',
-    answer: { loc: 'myo', side: 'both', dist: 'ibm', spont: ['fib'] },
+    answer: { loc: 'myo', side: 'both', dx: 'ibm', spont: ['fib'] },
     teach: [
       'Fibrillations with short, small, polyphasic units in FDP, FPL and the vasti: a myopathy. In the worst muscles recruitment is reduced as well, because whole units are lost; with the asymmetric wasting this is what leads to a wrong diagnosis of motor neuron disease.',
       'Real IBM often adds long, large units beside the small ones (fibre splitting and regeneration, and some neurogenic change). This model shows the small units and the reduced recruitment, not the mixed sizes.',
@@ -3920,23 +3919,31 @@ const LOCS_LEG = [
   ['Normal', [['normal', 'Normal study']]],
   ['Single nerve', [['per-fh', 'Common peroneal neuropathy at the fibular head'], ['dpn', 'Deep peroneal neuropathy'], ['tib-tt', 'Tibial neuropathy at the ankle (tarsal tunnel)'], ['sci', 'Sciatic neuropathy'], ['fem', 'Femoral neuropathy']]],
   ['Root', [['l3', 'L3 radiculopathy'], ['l4', 'L4 radiculopathy'], ['l5', 'L5 radiculopathy'], ['s1', 'S1 radiculopathy']]],
-  ['Plexus', [['ls-plex', 'Lumbosacral plexopathy']]],
-  ['Multifocal or diffuse', [['pn', 'Polyneuropathy'], ['mnd', 'Motor neuron disease']]]
+  ['Plexus', [['ls-plex', 'Lumbosacral plexopathy']]]
 ];
 const LOCS = [
   ['', [['', 'Choose…']]],
   ['Normal', [['normal', 'Normal study']]],
   ['Single nerve', [['med-wrist', 'Median neuropathy at the wrist'], ['ain', 'Anterior interosseous neuropathy'], ['uln-elbow', 'Ulnar neuropathy at the elbow'], ['uln-wrist', 'Ulnar neuropathy at the wrist (Guyon canal)'], ['rad-sg', 'Radial neuropathy at the spiral groove'], ['pin', 'Posterior interosseous neuropathy'], ['axn', 'Axillary neuropathy'], ['ssn', 'Suprascapular neuropathy'], ['mcn', 'Musculocutaneous neuropathy']]],
   ['Root', [['c5', 'C5 radiculopathy'], ['c6', 'C6 radiculopathy'], ['c7', 'C7 radiculopathy'], ['c8', 'C8 radiculopathy'], ['avul', 'C5–C6 root avulsion']]],
-  ['Plexus', [['ut', 'Upper trunk plexopathy'], ['lt', 'Lower trunk plexopathy'], ['lc', 'Lateral cord plexopathy'], ['pc', 'Posterior cord plexopathy'], ['mc', 'Medial cord plexopathy']]],
-  ['Multifocal or diffuse', [['na', 'Several separate nerves (neuralgic amyotrophy pattern)'], ['mnd', 'Motor neuron disease'], ['mmn', 'Multifocal motor neuropathy'], ['pn', 'Polyneuropathy']]]
+  ['Plexus', [['ut', 'Upper trunk plexopathy'], ['lt', 'Lower trunk plexopathy'], ['lc', 'Lateral cord plexopathy'], ['pc', 'Posterior cord plexopathy'], ['mc', 'Medial cord plexopathy']]]
 ];
-// full body only (added 2026-11-30): generalised neuropathies, sensory neuronopathy and muscle
-const LOCS_BODY = [
-  ['Generalised neuropathy', [['gbs', 'Acute inflammatory polyradiculoneuropathy (Guillain–Barré spectrum)'], ['cidp', 'Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP spectrum)'], ['cmt', 'Hereditary demyelinating neuropathy (uniform slowing)'], ['gangl', 'Sensory neuronopathy (dorsal root ganglia)']]],
-  ['Muscle', [['myo', 'Myopathy']]]
+// Multifocal or diffuse: one localisation choice, then a Diagnosis question (changed 2026-11-30). The diagnosis id
+// is what is graded, so it is the case's answer.loc. Each tab lists only the diagnoses its cases can show.
+const DIFFUSE_DX = [
+  ['pn', 'Length-dependent polyneuropathy'],
+  ['cmt', 'Hereditary demyelinating neuropathy (Charcot–Marie–Tooth type 1)'],
+  ['gbs', 'Guillain–Barré syndrome (acute inflammatory polyradiculoneuropathy)'],
+  ['cidp', 'Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP)'],
+  ['mmn', 'Multifocal motor neuropathy'],
+  ['na', 'Several separate nerves (neuralgic amyotrophy pattern)'],
+  ['gangl', 'Sensory neuronopathy (dorsal root ganglia)'],
+  ['mnd', 'Motor neuron disease (ALS spectrum)'],
+  ['sbma', 'Spinal and bulbar muscular atrophy (Kennedy disease)']
 ];
-const LOCNAME = Object.fromEntries([...LOCS, ...LOCS_LEG, ...LOCS_BODY].flatMap(g => g[1]));
+const DIFFUSE_BY_TAB = { arm: ['na', 'mmn', 'mnd', 'pn'], leg: ['pn', 'mnd'], body: DIFFUSE_DX.map(d => d[0]) };
+const IS_DIFFUSE = new Set(DIFFUSE_DX.map(d => d[0]));
+const LOCNAME = Object.fromEntries([...LOCS, ...LOCS_LEG].flatMap(g => g[1]).concat(DIFFUSE_DX, [['myo', 'Myopathy']]));
 const PATHS = [['', 'Choose…'], ['axonal', 'Axon loss'], ['demy', 'Demyelination: focal slowing or conduction block'], ['both', 'Demyelination and axon loss'], ['none', 'None (normal study)']];
 const PATHNAME = Object.fromEntries(PATHS);
 const SIDES = [['', 'Choose…'], ['R', 'Right'], ['L', 'Left'], ['both', 'Both sides']];
@@ -3947,7 +3954,7 @@ function fillLocs(sel, first, limb) {
   let groups = limb === 'leg' ? LOCS_LEG : LOCS;
   if (limb === 'body') { // both lists, each localisation once
     const by = new Map(), seen = new Set();
-    for (const [g, opts] of [...LOCS, ...LOCS_LEG, ...LOCS_BODY]) { if (!by.has(g)) by.set(g, []); for (const o of opts) if (!seen.has(o[0])) { seen.add(o[0]); by.get(g).push(o); } }
+    for (const [g, opts] of [...LOCS, ...LOCS_LEG]) { if (!by.has(g)) by.set(g, []); for (const o of opts) if (!seen.has(o[0])) { seen.add(o[0]); by.get(g).push(o); } }
     groups = [...by].filter(([g, o]) => !g || o.length);
   }
   for (const [g, opts] of groups) {
@@ -3956,6 +3963,9 @@ function fillLocs(sel, first, limb) {
     fillSelect(parent, opts.filter(([v]) => !(first !== 'Choose…' && v === 'normal')));
     sel.appendChild(parent);
   }
+  const more = Object.assign(document.createElement('optgroup'), { label: limb === 'body' ? 'Multifocal, diffuse or muscle' : 'Multifocal or diffuse' });
+  fillSelect(more, [['diffuse', 'Multifocal or diffuse']].concat(limb === 'body' ? [['myo', 'Myopathy']] : []));
+  sel.appendChild(more);
 }
 
 // ---- follow-up questions (added 2026-11-30) ----
@@ -3979,8 +3989,8 @@ const QDEF = {
     why: 'AIDP: slowing, prolonged distal and F latencies, block or dispersion, often with sural sparing. AMAN: low CMAPs with normal SNAPs and no slowing. AMSAN: low CMAPs and SNAPs, no slowing. Miller Fisher: ophthalmoplegia, ataxia and areflexia, with low SNAPs and normal motor studies.' },
   cidp: { label: 'Variant', key: 'sub', opts: [['typical', 'Typical: symmetric, proximal and distal'], ['distal', 'Distal: distal latencies most prolonged, symmetric, legs and hands'], ['multifocal', 'Multifocal: asymmetric, multifocal block with sensory involvement'], ['motor', 'Motor: normal sensory studies'], ['sensory', 'Sensory: sensory symptoms, motor studies still demyelinating']],
     why: 'Typical CIDP is symmetric and involves proximal as well as distal muscles. Distal CIDP prolongs the distal latencies most. Multifocal CIDP (Lewis–Sumner) is asymmetric with focal block, and unlike multifocal motor neuropathy it affects sensory fibres. Motor and sensory CIDP are named for the fibres the symptoms come from.' },
-  myodist: { label: 'Distribution of the weakness', key: 'dist', opts: [['prox', 'Proximal, symmetric (limb-girdle)'], ['axial', 'Axial and proximal, with breathing muscles'], ['distal', 'Distal'], ['fsh', 'Face, shoulder blade, upper arm and foot (facioscapulohumeral)'], ['ibm', 'Finger flexors and quadriceps, asymmetric']],
-    why: 'The distribution of weakness and of myopathic units on needle EMG narrows the cause: limb-girdle (inflammatory, many dystrophies), axial with breathing muscles (Pompe disease), distal (myotonic dystrophy type 1, distal dystrophies), facioscapulohumeral, or finger flexors and quadriceps (inclusion body myositis).' },
+  myodx: { label: 'Diagnosis', key: 'dx', opts: [['imnm', 'Immune-mediated necrotising myopathy'], ['ibm', 'Inclusion body myositis'], ['pompe', 'Pompe disease (acid maltase deficiency)'], ['dm1', 'Myotonic dystrophy type 1'], ['dm2', 'Myotonic dystrophy type 2'], ['fshd', 'Facioscapulohumeral muscular dystrophy'], ['dysf', 'Dysferlinopathy (Miyoshi myopathy)'], ['lgmd', 'Limb-girdle muscular dystrophy'], ['becker', 'Becker muscular dystrophy']],
+    why: 'The pattern of weakness and of abnormal muscles on needle EMG, the spontaneous activity and the history narrow the cause. Necrotising myopathy: subacute symmetric proximal weakness, very high CK, many fibrillations. Inclusion body myositis: over 50, finger flexors and quadriceps, asymmetric. Pompe disease: axial and breathing weakness, myotonic discharges in the paraspinals. Myotonic dystrophy type 1: face, neck and distal limb weakness with myotonic discharges. Type 2: proximal weakness, less obvious myotonia. Facioscapulohumeral: face, shoulder blades and upper arm, often asymmetric, deltoid spared. Dysferlinopathy: calf weakness in a young adult with a very high CK. Limb-girdle and Becker: slowly progressive symmetric proximal weakness (Becker: X-linked, calf enlargement, cardiomyopathy).' },
   myospont: { label: 'Spontaneous activity', key: 'spont', multi: true, opts: [['fib', 'Fibrillations and positive sharp waves'], ['myot', 'Myotonic discharges'], ['crd', 'Complex repetitive discharges']],
     why: 'Fibrillations in a myopathy mean necrotic or split muscle fibres (inflammatory and necrotising myopathies, some dystrophies, Pompe disease). Myotonic discharges wax and wane in rate and amplitude (myotonic dystrophy, Pompe disease in the paraspinals). Complex repetitive discharges fire at a fixed rate and start and stop abruptly; they mean chronicity.' }
 };
@@ -3993,7 +4003,8 @@ function FOLLOW(loc) {
   if (loc === 'pn') return ['side', 'fibres', 'pnpath'];
   if (loc === 'gbs') return ['gbs'];
   if (loc === 'cidp') return ['cidp'];
-  if (loc === 'myo') return ['myodist', 'myospont'];
+  if (loc === 'myo') return ['myodx', 'myospont'];
+  if (loc === 'sbma') return ['regions'];
   if (loc === 'cmt' || loc === 'gangl') return [];
   return ['side', 'stage'];
 }
@@ -4007,8 +4018,16 @@ function HE(tag, attrs, parent, text) {
   return e;
 }
 function renderFollowUps(n) {
-  const loc = $(n === 1 ? 'imp-loc' : 'imp-loc2').value, box = $('imp-fu' + n), keep = readPick(n);
+  const loc0 = $(n === 1 ? 'imp-loc' : 'imp-loc2').value, box = $('imp-fu' + n), keep = readPick(n);
   box.innerHTML = '';
+  let loc = loc0;
+  if (loc0 === 'diffuse') { // diagnosis first; its own follow-ups appear once it is chosen
+    const l = HE('label', {}, box, 'Diagnosis'), sel = HE('select', { id: `imp${n}-dx`, 'data-q': 'dx' }, l);
+    fillSelect(sel, [['', 'Choose…'], ...DIFFUSE_DX.filter(d => DIFFUSE_BY_TAB[st.tab].includes(d[0]))]);
+    sel.value = keep.dx || '';
+    sel.onchange = () => renderFollowUps(n);
+    loc = sel.value;
+  }
   for (const k of FOLLOW(loc)) {
     const q = QDEF[k];
     if (q.multi) {
@@ -4028,6 +4047,7 @@ function readPick(n) {
     const k = el.dataset.q;
     if (el.type === 'checkbox') { p[k] = p[k] || []; if (el.checked) p[k].push(el.value); } else p[k] = el.value;
   }
+  if (p.loc === 'diffuse') { p.loc = p.dx || ''; p.needDx = !p.dx; } // the diagnosis is what is graded
   return p;
 }
 $('imp-loc').onchange = () => renderFollowUps(1);
@@ -4074,7 +4094,6 @@ function setLimb(limb, force) {
   if (st.limb === limb && !force) return;
   st.limb = limb; setLimbData(limb, st.tab === 'body');
   for (const k of ['arm', 'leg']) $('bl-' + k).setAttribute('aria-pressed', String(k === limb));
-  $('side-R').textContent = 'Right ' + LIMBWORD(); $('side-L').textContent = 'Left ' + LIMBWORD();
   $('emg-hint').textContent = `Click a muscle on the ${LIMBWORD()} to insert the needle. Deep and axial muscles are listed below the figure.`;
   buildLimbFigures(limb); buildMuscleSelect();
 }
@@ -4464,7 +4483,6 @@ function autoStudy(k) {
 function setAuto(on) {
   st.auto = on;
   $('run-manual').setAttribute('aria-pressed', String(!on)); $('run-auto').setAttribute('aria-pressed', String(on));
-  $('auto-note').classList.toggle('hidden', !on);
   // auto shows the machine's needle readings; manual goes back to grading them yourself
   st.selfGrade = !on;
   if (on && st.study && st.mode === 'ncs') autoStudy(st.study);
@@ -4648,19 +4666,22 @@ function autoMuscle() {
   drawReadings(); drawMuap();
 }
 // Amplitude trigger, as on the machine: a firing unit is captured when its main (negative, drawn upward) peak
-// crosses the red trigger line. In normal muscle at minimal effort the largest firing unit peaks at ~0.3-1.0 mV
-// at a random needle spot, and the first units recruited peak at ~0.5-1.2 mV with the needle beside one of
-// their fibres (checked in this model), so a 0.6 mV line is crossed at some spots and not others, and moving the
-// needle finds one. A modelling choice, not a published figure. Large reinnervated units cross it more easily,
-// as on a real machine.
-const TRIG = 0.6; // mV
+// crosses the red trigger line (0.2 mV, one division at 200 µV/div) and its rise time is 0.5 ms or less, the
+// usual acceptance criterion for a unit close enough to measure. A 0.6 mV line missed most small myopathic
+// units (in this model about half of needle spots in an affected muscle had none above it). Large reinnervated
+// units cross it more easily, as on a real machine.
+const TRIG = 0.2, RISE_MAX = 0.5; // mV, ms
+// The normal range drawn on the triggered-unit panel keeps the earlier, stricter 0.6 mV criterion, which samples
+// only units with the needle close to them. At 0.2 mV normal muscle also yields some distant, short units
+// (~4 ms), which would widen the normal range enough to hide short myopathic units.
+const NORM_TRIG = 0.6;
 const peakOf = y => { let m = 0; for (const v of y) if (v > m) m = v; return m; };
 function computeTrig(target) {
   const keep = em.trig && em.trig.length ? em.trig[em.ui % em.trig.length].u : undefined;
   em.trig = null; em.ui = 0;
   if (!em.cur || em.eff <= 0 || !actSig) return;
   const S = em.cur.S, out = [];
-  for (const { u } of actSig.rec.firing) { const ui = EMG.unitInfo(S, u); if (ui.m && peakOf(ui.y) >= TRIG) out.push(ui); }
+  for (const { u } of actSig.rec.firing) { const ui = EMG.unitInfo(S, u); if (ui.m && peakOf(ui.y) >= TRIG && ui.rise <= RISE_MAX) out.push(ui); }
   out.sort((a, b) => a.rise - b.rise || b.m.pp - a.m.pp); // sharpest (closest) first
   em.trig = out;
   const want = target !== undefined ? target : keep, k = out.findIndex(x => x.u === want);
@@ -4946,7 +4967,7 @@ function muapNormRange(name) {
   let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   for (let k = 0; k < 16; k++) {
     const S = EMG.state(Object.assign(EMG.defaults(), { nx: 0.45 + rnd() * (EMG.W - 0.9), ny: 0.4 + rnd() * (EMG.H - 0.8), M }));
-    for (const { u } of EMG.recruit(S, 0.3).firing) { const i = EMG.unitInfo(S, u); if (i.m && peakOf(i.y) >= TRIG) { pp.push(i.m.pp); dur.push(i.m.dur); } }
+    for (const { u } of EMG.recruit(S, 0.3).firing) { const i = EMG.unitInfo(S, u); if (i.m && peakOf(i.y) >= NORM_TRIG) { pp.push(i.m.pp); dur.push(i.m.dur); } }
   }
   const q = (a, f) => { a = a.slice().sort((x, y) => x - y); return a[Math.floor(f * (a.length - 1))]; };
   const r = pp.length >= 10 ? { pp: [q(pp, .1), q(pp, .9)], dur: [q(dur, .1), q(dur, .9)] } : null;
@@ -5374,7 +5395,8 @@ $('submit').onclick = () => {
   if (!st.c) return;
   const c = st.c, flash = id => { $(id).focus(); $(id).style.outline = '2px solid var(--lesion)'; setTimeout(() => $(id).style.outline = '', 1200); };
   const pick1 = readPick(1), pick2 = readPick(2);
-  if (!pick1.loc) return flash('imp-loc');
+  if (!pick1.loc) return flash(pick1.needDx ? 'imp1-dx' : 'imp-loc');
+  if (pick2.needDx) return flash('imp2-dx');
   if (FOLLOW(pick1.loc).includes('side') && !pick1.side) return flash('imp1-side');
   // A lesion named once per side is the same as one lesion on both sides.
   let picks = [pick1].concat(pick2.loc ? [pick2] : []);
@@ -5403,7 +5425,7 @@ $('submit').onclick = () => {
   if (truths.length === 1 && picks.length === 1) {
     // one lesion, one answer: localisation, side and pathophysiology
     const t = truths[0], p = picks[0], locOk = p.loc === t.loc, f = locOk ? fu(t, p) : { chips: '', why: '' };
-    h += `<div class="verdict">${chip(locOk, `Localisation: ${locOk ? '✓ ' + LOCNAME[p.loc] : `you chose ${LOCNAME[p.loc]}; the answer is ${LOCNAME[t.loc]}`}`)}${sideChip(t, p)}${f.chips}</div>`;
+    h += `<div class="verdict">${chip(locOk, `${IS_DIFFUSE.has(t.loc) && IS_DIFFUSE.has(p.loc) ? 'Diagnosis' : 'Localisation'}: ${locOk ? '✓ ' + LOCNAME[p.loc] : `you chose ${LOCNAME[p.loc]}; the answer is ${LOCNAME[t.loc]}`}`)}${sideChip(t, p)}${f.chips}</div>`;
     if (!locOk) h += `<p class="why"><b>Why not ${LOCNAME[p.loc]}?</b> ${whyLoc(p.loc)}</p>`;
     h += whySide(t, p) + f.why;
     if (!locOk) { const tf = trueFollowUps(c, t); if (tf) h += `<p class="note">For the correct localisation the follow-up answers are: ${tf}.</p>`; }
