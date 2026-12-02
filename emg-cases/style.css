@@ -1,0 +1,302 @@
+/* EMG lab: clinical cases. Page styles (moved out of index.html; unchanged). */
+:root{
+  /* Same visual system as the brachial plexus and EMG & NCS simulators. */
+  --bg:#eef0ee; --panel:#fbfcfb; --ink:#18202b; --muted:#5a6472; --line:#d5d9de; --grid:#e3e7eb;
+  --accent:#1f56c9; --accent-soft:#dbe5fa; --lesion:#c3352a; --lesion-soft:#f7dedb; --ok:#2f7d4f; --ok-soft:#dcefe3; --warn:#b26a00; --warn-soft:#fbecd3;
+  --trace:#18202b; --trace2:#1f56c9; --on-accent:#fff; --outline:#6b5a52;
+  /* muscles: pink-red; examined = deeper red, hover = bright, selected = crimson. --done-ui keeps the blue "done" cue on study buttons */
+  --musc:#f2828f; --musc-done:#d9505f; --musc-hl:#ff5d73; --musc-sel:#b3122e; --musc-off:#d9dde2; --done-ui:#8fb3d4;
+  --font-display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151b; --panel:#181e26; --ink:#e6e9ee; --muted:#9aa4b2; --line:#2b3440; --grid:#232b36;
+    --accent:#6f9bff; --accent-soft:#1d2a47; --lesion:#ff6a5c; --lesion-soft:#3a1e1c; --ok:#5fc48a; --ok-soft:#173225; --warn:#f0a640; --warn-soft:#3a2c14;
+    --trace:#e6e9ee; --trace2:#6f9bff; --on-accent:#0b1220; --outline:#8b95a3;
+    --musc:#f48a96; --musc-done:#d9505f; --musc-hl:#ff7a8e; --musc-sel:#c4203d; --musc-off:#5d6672; --done-ui:#7095b8; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151b; --panel:#181e26; --ink:#e6e9ee; --muted:#9aa4b2; --line:#2b3440; --grid:#232b36;
+  --accent:#6f9bff; --accent-soft:#1d2a47; --lesion:#ff6a5c; --lesion-soft:#3a1e1c; --ok:#5fc48a; --ok-soft:#173225; --warn:#f0a640; --warn-soft:#3a2c14;
+  --trace:#e6e9ee; --trace2:#6f9bff; --on-accent:#0b1220; --outline:#8b95a3;
+  --musc:#f48a96; --musc-done:#d9505f; --musc-hl:#ff7a8e; --musc-sel:#c4203d; --musc-off:#5d6672; --done-ui:#7095b8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.45}
+header{padding:12px 16px 8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+h1{font-family:var(--font-display);font-weight:600;font-size:24px;margin:0}
+.home{font-size:13.5px;color:var(--accent);text-decoration:none;white-space:nowrap}
+.home:hover{text-decoration:underline}
+.home:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+header p{margin:0;color:var(--muted);font-size:14px;flex:1;min-width:280px}
+main{padding:0 16px 24px;display:grid;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.panel h2{font-family:var(--font-display);font-weight:600;font-size:18px;margin:0 0 10px;color:var(--ink)}
+.ico{width:1.05em;height:1.05em;vertical-align:-.17em;flex:none;fill:currentColor}
+.btn .ico{margin-right:5px}
+.ghead .btn .ico{margin:0 0 0 5px}
+.panel h3{font-size:14px;margin:14px 0 6px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.between{justify-content:space-between}
+.btn{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 11px;border-radius:7px;cursor:pointer;min-height:34px}
+@media (pointer:coarse){.btn{min-height:44px}}
+.btn:hover{border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.btn[aria-pressed="true"],.btn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:500}
+.btn.sm{padding:3px 9px;font-size:13px;min-height:30px}
+.btn:disabled{opacity:.45;cursor:default}
+.effort{display:grid;grid-template-columns:auto minmax(0,1fr) 9.5em;gap:12px;align-items:start;margin:10px 0 4px;font-size:13.5px}
+.effort>label{padding-top:2px;font-weight:500}
+.effwrap{position:relative;padding-bottom:18px}
+.effwrap input{width:100%;margin:0;accent-color:var(--accent)}
+.effticks span{position:absolute;top:22px;transform:translateX(-50%);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.effticks span:first-child{transform:none}.effticks span:last-child{transform:translateX(-100%)}
+.effort output{font-family:var(--font-mono);font-size:12.5px;padding-top:2px}
+.gainsel{font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.gainsel select{width:auto;font-size:13px;padding:4px 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg .btn{border:0;border-radius:0}
+.seg .btn+.btn{border-left:1px solid var(--line)}
+kbd{font-family:var(--font-mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg);color:var(--ink)}
+.hidden{display:none!important}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.ref{font-size:12.5px;color:var(--muted);margin:6px 0 0;font-family:var(--font-mono)}
+
+/* patients */
+.patbar{padding:10px 16px}
+.patbar h2{margin:0!important}
+#caselist{width:auto;flex:1 1 300px;max-width:520px;min-width:0}
+#caseset{width:auto;flex:0 1 340px;min-width:0}
+.settag{display:inline-block;font-size:12px;font-weight:500;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+.second{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.second summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--ink)}
+.second[open] summary{margin-bottom:2px}
+.patbar .count{font-size:13px;color:var(--muted);white-space:nowrap}
+.why{margin:6px 0 10px;padding:8px 12px;border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 8px 8px 0;font-size:14px}
+.why b{font-weight:600}
+.nref{color:var(--muted);font-size:12px;margin-left:4px}
+/* your grades against the model's, one block per muscle */
+.gcmp{margin:10px 0 14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.gcmp .gh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:7px 10px;background:var(--grid);font-weight:600;font-size:14px}
+.gcmp .gh .gs{font-weight:500;font-size:13px;color:var(--muted)}
+.gcmp table{width:100%;border-collapse:collapse;font-size:13.5px}
+.gcmp th,.gcmp td{padding:5px 10px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+.gcmp thead th{font-size:12px;color:var(--muted);font-weight:600;border-top:0}
+.gcmp tbody th{font-weight:500}
+.gcmp .mod{background:var(--accent-soft)}
+.gcmp tr.hit .res{color:var(--ok)}
+.gcmp tr.miss{background:var(--lesion-soft)}
+.gcmp tr.miss .you,.gcmp tr.miss .res{color:var(--lesion);font-weight:600}
+.gcmp tr.miss .mod{font-weight:600;color:var(--ink)}
+.gcmp tr.skip{color:var(--muted)}
+.gcmp table{table-layout:fixed}
+.gcmp th:nth-child(1){width:34%}.gcmp th:nth-child(2),.gcmp th:nth-child(3){width:21%}.gcmp th:nth-child(4){width:24%}
+.recall{margin:12px 0 4px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:0 8px 8px 0;background:var(--panel);font-size:14px}
+.recall .rl{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-bottom:2px}
+
+/* the lab: referral | patient | machine */
+.lab{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.lab{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#machine{grid-column:1/-1}}
+@media (min-width:1320px){.lab{grid-template-columns:minmax(250px,.62fr) minmax(400px,1.05fr) minmax(0,1.45fr)}#machine{grid-column:auto}}
+.who{font-weight:600;font-size:16px;margin:0 0 4px}
+.hx,.exam{margin:0 0 6px;font-size:14.5px}
+#referral h3{margin:10px 0 2px;font-size:13.5px;font-weight:600;color:var(--muted)}
+#referral dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;font-size:14.5px}
+#referral dt{font-size:12.5px;font-weight:600;color:var(--muted);padding-top:2px}
+#referral dd{margin:0}
+#referral .refhead{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--grid);margin:6px 0 2px}
+#referral dl.exam{gap:6px 10px}
+.sidepick{margin-top:12px}
+.sidepick .lbl{font-size:13px;color:var(--muted);margin-right:4px}
+.imp label{display:grid;gap:3px;font-size:13px;color:var(--muted);margin-top:8px}
+select{font:inherit;font-size:14px;padding:6px 8px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
+select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* patient figures */
+.pick{margin-bottom:8px}
+.pgroup{display:grid;grid-template-columns:62px minmax(0,1fr);gap:6px;align-items:start;margin-bottom:6px}
+.pgroup .plab{font-size:12.5px;color:var(--muted);padding-top:7px}
+.pgroup .btns{display:flex;flex-wrap:wrap;gap:5px}
+.pgroup .btn{font-size:13px;padding:4px 9px;min-height:30px}
+.pgroup .btn.done:not([aria-pressed="true"]){border-color:var(--done-ui);box-shadow:inset 0 -3px 0 var(--done-ui)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.figs figure{margin:0;min-width:0}
+.figs figure{display:flex;flex-direction:column}
+/* caption above each drawing: "Back" or "Front" in large type, then the side and view */
+.figs figcaption{order:-1;text-align:center;font-size:12.5px;color:var(--muted);margin:0 0 2px;line-height:1.25}
+.figs figcaption b{display:block;font-family:var(--font-display);font-size:20px;font-weight:600;color:var(--ink)}
+svg.body{width:100%;height:auto;display:block;touch-action:manipulation}
+.figs.leg svg.body{max-height:600px}
+.minifigs.leg svg{max-height:440px}
+/* left arm: mirror each drawing, keep text readable, and swap the two figures so the trunk stays on the outside */
+.figs.left svg.body{transform:scaleX(-1)}
+.figs.left svg.body text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+.figs.left figure:first-child{order:2}
+/* muscles not tested here: drawn like the others but not clickable; tendons pale */
+svg.body .n.off{fill:var(--musc);stroke:rgba(40,40,60,.35);stroke-width:.7;cursor:default}
+svg.body .n.tendon{fill:#fbf8f3}
+svg.body.ncs .n{opacity:.4}
+svg.body .nerve{fill:none;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.figkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:6px 0 0}
+.figkey i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid rgba(40,40,60,.35)}
+.figkey i.nv{width:18px;height:3px;border:0;border-radius:2px;background:#d99a00;vertical-align:2px}
+svg.body .m{fill:var(--musc);stroke:rgba(110,20,40,.5);stroke-width:.8;transition:fill .12s}
+svg.body.emg .m{cursor:pointer}
+svg.body.emg .m:hover{stroke:#6b0f24;stroke-width:1.5}
+svg.body .landmark{fill:none;stroke:rgba(70,10,25,.42);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+svg.body .landmark.soft{stroke-width:1;stroke:rgba(70,10,25,.3)}svg.body.ncs .landmark{opacity:.6}
+svg.body.emg .m.done{fill:var(--musc-done)}
+svg.body.emg .m.hl{fill:var(--musc-hl)}
+svg.body.emg .m.sel{fill:var(--musc-sel)}
+svg.body.ncs .m{fill:var(--musc);opacity:.4;pointer-events:none}
+svg.body.ncs .n{pointer-events:none}
+svg.body .stim{cursor:pointer}
+svg.body .stim circle{fill:#ffd54a;stroke:#7a5a00;stroke-width:1.6}
+svg.body .stim:hover circle,svg.body .stim:focus-visible circle{fill:#ffb300;stroke-width:2.6}
+svg.body .stim.done circle{fill:#ffe9a0}
+svg.body .stim:focus{outline:none}
+svg.body .elab{font:600 19px var(--font-body);fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips .lab{font-size:12.5px;color:var(--muted);width:100%}
+.chip{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:3px 9px;border-radius:999px;cursor:pointer}
+.chip:hover,.chip:focus-visible{border-color:var(--accent);outline:none}
+.chip.done{background:var(--accent-soft)}
+.chip[aria-pressed="true"]{background:var(--musc-sel);border-color:var(--musc-sel);color:#fff}
+.tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.35;padding:6px 9px;border-radius:7px;max-width:260px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+/* machine */
+.mhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.mhead h2{margin:0!important}
+.mhead .sub{font-size:13.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:24px 4px}
+svg.plot{width:100%;height:auto;display:block}
+svg.plot .stimlab{cursor:pointer}
+svg.plot .stimlab:hover text.sl,svg.plot .stimlab:focus-visible text.sl{fill:var(--accent);text-decoration:underline}
+svg.plot .stimlab:focus{outline:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-weight:500;color:var(--muted);font-size:12.5px;text-align:left;padding:4px}
+td{padding:4px;border-top:1px solid var(--line);vertical-align:middle}
+th .u{text-transform:none}
+td.n{font-family:var(--font-mono);font-size:12.5px;white-space:nowrap}
+.bad{color:var(--lesion);font-weight:600}
+td.bad::after,dd.bad::after{content:"*";color:var(--lesion)}
+.scope{background:#0f1a14;border-radius:8px;padding:6px}
+.scope canvas{width:100%;height:auto;display:block}
+.scopehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-family:var(--font-mono);font-size:12px;color:var(--muted);margin:8px 0 4px}
+.murow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;margin-top:10px}
+@media (max-width:700px){.murow{grid-template-columns:minmax(0,1fr)}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13.5px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-family:var(--font-mono);font-size:13px}
+.scoperow{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px;align-items:start}
+@media (max-width:700px){.scoperow{grid-template-columns:minmax(0,1fr)}.npad{max-width:260px}}
+.npad h3{margin:6px 0 4px;font-size:13.5px}
+.npad svg{width:100%;height:auto;display:block;background:#0f1a14;border-radius:8px;cursor:crosshair;touch-action:none}
+.npad svg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.npad .note{font-size:12px;margin:5px 0 0}
+.npad .note.hit{color:#c3352a;font-weight:600}
+.gradeform{display:grid;gap:5px;margin:4px 0 2px}
+.gradeform .grow{display:grid;grid-template-columns:minmax(0,1fr) 8.5em;gap:8px;align-items:center;font-size:13px}
+.gradeform select{font:inherit;font-size:13px;padding:2px 4px}
+.gradeform select:disabled{opacity:.5}
+.readbox{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.readbox h3{margin:0 0 6px}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;font-family:var(--font-body)}
+.pill.bad{border-color:var(--lesion);background:var(--lesion-soft);color:var(--ink);font-weight:400}
+.pill.good{border-color:var(--ok);color:var(--ok)}
+
+/* report */
+.rep h3{margin:12px 0 4px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.rep table{margin-bottom:4px}
+.rep td.grp{font-weight:600}
+/* NCS report in the layout of a clinical machine report: a nerve heading row, then indented site rows */
+.rep table.ncsrep{border:1.5px solid var(--ink);width:auto;min-width:100%}
+.rep table.ncsrep th{border:1px solid var(--line);border-bottom:1.5px solid var(--ink);text-align:center;color:var(--ink);font-weight:600;text-transform:none;letter-spacing:0;font-size:12.5px;line-height:1.25;padding:5px 8px}
+.rep table.ncsrep th .u{display:block;font-weight:400;color:var(--muted)}
+.rep table.ncsrep td{border:1px solid var(--line);padding:3px 8px}
+.rep table.ncsrep tr.nh td{font-weight:600;border-top:1.5px solid var(--ink)}
+.rep table.ncsrep td.site{padding-left:22px}
+.rep table.ncsrep td.n,.rep table.ncsrep td.sg{text-align:right}
+.rep table.ncsrep.fw{min-width:0;width:auto}
+.rep table.emgrep td.c,.rep table.emgrep td:nth-child(4){text-align:center;white-space:nowrap}
+.rep select{width:auto;font-size:13px;padding:2px 4px}
+.repwrap{overflow-x:auto}
+
+/* result */
+.result{border-left:4px solid var(--accent);padding:4px 0 4px 14px}
+.verdict{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 10px}
+.verdict .v{padding:6px 10px;border-radius:8px;font-size:14px}
+.verdict .v.ok{background:var(--ok-soft)}
+.verdict .v.no{background:var(--lesion-soft)}
+.dx{font-weight:600;font-size:16px;margin:0 0 8px}
+.result ul{margin:4px 0 10px;padding-left:20px}
+.result li{margin-bottom:4px}
+.keylist{list-style:none;padding-left:0!important}
+.keylist li::before{display:inline-block;width:1.4em;font-weight:700}
+.keylist li.y::before{content:"✓";color:var(--ok)}
+.keylist li.x::before{content:"✗";color:var(--lesion)}
+
+dialog#guide{width:min(900px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+dialog#guide::backdrop{background:rgba(10,14,20,.45)}
+/* report pop-up: a white printed page in the style of the Natus report, in light and dark themes */
+dialog#repdlg{width:min(1000px,96vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);display:none;flex-direction:column}
+dialog#repdlg[open]{display:flex}
+dialog#repdlg::backdrop{background:rgba(10,14,20,.45)}
+.paper{overflow:auto;background:#e9e9e9;padding:16px}
+.paper .rep{background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;padding:22px 26px;max-width:940px;margin:0 auto;box-shadow:0 1px 4px rgba(0,0,0,.25);--line:#9a9a9a;--ink:#111;--muted:#444;--lesion:#d00000}
+.paper .rep .note{color:#555}
+.paper .rep .ptline{display:flex;flex-wrap:wrap;gap:4px 24px;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:6px}
+.paper .rep h1{font-size:18px;margin:0 0 6px}
+.paper .rep h3{font-size:15px;font-weight:700;text-decoration:underline;text-transform:none;letter-spacing:0;color:#111;margin:16px 0 6px}
+.paper .rep td.n{font-family:Arial,Helvetica,sans-serif;font-size:13.5px}
+.paper .rep .bad{color:#d00000;font-weight:700}
+.paper .rep td.bad::after{content:none}
+.rep .ref{color:#6b6b6b;font-style:italic;font-weight:400;font-size:.9em;white-space:nowrap}
+.paper .rep .ref{font-family:Arial,Helvetica,sans-serif}
+.paper .rep select{background:#fff;color:#111;border:1px solid #999;border-radius:3px;font:12.5px Arial,Helvetica,sans-serif;padding:1px 0;min-height:0}
+.paper .rep table.emgrep td{padding:3px 4px}
+.ghead{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+.ghead h2{font-family:var(--font-display);font-size:20px;margin:0}
+.gcontent{overflow:auto;max-height:calc(88vh - 60px);padding:4px 22px 22px;font-size:15px}
+.gcontent h3{font-family:var(--font-display);font-size:17px;margin:16px 0 6px}
+.gcontent ul,.gcontent ol{padding-left:20px}
+.gcontent li{margin-bottom:5px}
+.gcontent table{font-size:13px;margin:6px 0}
+/* follow-up questions under the localisation */
+.fu:empty{display:none}
+.fu{display:grid;gap:2px;margin:6px 0 0 10px;padding-left:10px;border-left:3px solid var(--accent-soft)}
+.fu .qnote{font-size:12px;color:var(--muted);margin:0 0 4px}
+.qmulti{border:0;margin:8px 0 0;padding:0;display:grid;gap:3px;font-size:14px}
+.qmulti legend{font-size:13px;color:var(--muted);padding:0;margin-bottom:2px}
+.qmulti label{display:flex!important;align-items:center;gap:6px;margin:0!important;color:var(--ink)!important;font-size:14px!important}
+/* answer: the lesion on a plexus diagram and the weak muscles on the limb */
+.lesfig{display:grid;gap:12px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:start;margin:6px 0 12px;padding:10px;border:1px solid var(--line);border-radius:10px}
+@media (max-width:760px){.lesfig{grid-template-columns:minmax(0,1fr)}}
+.lesfig h4{margin:0 0 4px;font-size:13.5px;font-weight:600}
+.plexsvg{width:100%;height:auto;display:block}
+.plexsvg .lab{fill:var(--ink)}
+.plexsvg .lab.root{font-size:16px;font-weight:700}
+.plexsvg .lab.part{font-size:13px;font-weight:600;letter-spacing:.7px;text-transform:uppercase}
+.plexsvg .lab.nerve{font-size:14.5px}
+.plexsvg .lab.branch{font-size:13px;fill:var(--muted)}
+.plexsvg .site{font-style:italic;fill:var(--muted);font-size:13.5px}
+.plexsvg .col{font-size:11px;fill:var(--muted);letter-spacing:.5px}
+.plexsvg .lab.les{fill:var(--lesion);font-weight:700}
+.minifigs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.minifigs svg{width:100%;height:auto;display:block}
+.minifigs .cap{text-align:center;font-size:12px;color:var(--muted)}
+.lkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted);margin:6px 0 0}
+.lkey i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:3px;margin-right:4px}
+.lkey i.sq{width:12px;height:12px;border-radius:3px;vertical-align:-2px;border:1px solid rgba(40,40,60,.35)}
+.weaklist{font-size:13px;margin:6px 0 0;color:var(--ink)}
+.weaklist b{font-weight:600}
+/* embedded in the brachial plexus simulator: no case list, no answer checking, no link home */
+.embed #limbtabs,.embed header .home,.embed header p,.embed section[aria-labelledby="h-cases"],.embed .imp,.embed #result-panel{display:none!important}
+.embed header{padding-top:6px}
+.embed header h1{font-size:18px}
